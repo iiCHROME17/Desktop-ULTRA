@@ -1,0 +1,11 @@
+# Normalize line endings so desktop and laptop stay in sync
+* text=auto
+
+*.cs      text diff=csharp
+*.xaml    text
+*.csproj  text
+*.sln     text eol=crlf
+*.slnx    text eol=crlf
+
+*.png     binary
+*.ico     binary
