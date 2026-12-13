@@ -16,6 +16,9 @@ public partial class App : Application
     {
         base.OnStartup(e);
         new ShelfWindow().Show();
+        // A TaskbarIcon declared as a resource isn't in the visual tree, so create it explicitly
+        _trayIcon = (TaskbarIcon)FindResource("TrayIcon");
+        _trayIcon.ForceCreate();
     }
 
     protected override void OnExit(ExitEventArgs e)
