@@ -2,8 +2,21 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:DesktopUltra"
-             StartupUri="MainWindow.xaml">
+             xmlns:tb="clr-namespace:H.NotifyIcon;assembly=H.NotifyIcon.Wpf"
+             ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
-         
+        <tb:TaskbarIcon x:Key="TrayIcon"
+                        ToolTipText="Desktop ULTRA">
+            <tb:TaskbarIcon.IconSource>
+                <tb:GeneratedIconSource Text="U"
+                                        Foreground="White"
+                                        Background="Black" />
+            </tb:TaskbarIcon.IconSource>
+            <tb:TaskbarIcon.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Exit" Click="Exit_Click" />
+                </ContextMenu>
+            </tb:TaskbarIcon.ContextMenu>
+        </tb:TaskbarIcon>
     </Application.Resources>
 </Application>
