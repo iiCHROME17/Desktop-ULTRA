@@ -8,6 +8,10 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Interop;
+using Windows.Win32;
+using Windows.Win32.Foundation; 
+using Windows.Win32.UI.WindowsAndMessaging;
 
 namespace DesktopUltra;
 
@@ -25,4 +29,18 @@ public partial class ShelfWindow : Window
     {
         DragMove();
     }
+
+    protected override void OnSourceInitialized(EventArgs e)
+    {
+        base.OnSourceInitialized(e);
+        
+        var hwnd = (HWND) new WindowInteropHelper(this).Handle;
+        int exStyle = PInvoke.GetWindowLong(hwnd, 
+        WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE);
+        PInvoke.SetWindowLong(hwnd, 
+        WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE, 
+        exStyle | (int)WINDOW_EX_STYLE.WS_EX_TOOLWINDOW);
+        
+    }
+
 }
