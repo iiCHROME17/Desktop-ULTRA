@@ -5,8 +5,7 @@
         Title="Shelf" Width="300" Height="200" 
         WindowStyle="None" 
         AllowsTransparency="True" 
-        Background="Transparent" 
-        Topmost="True"
+        Background="Transparent"
         ResizeMode="CanResizeWithGrip" 
         ShowInTaskbar="False">
 

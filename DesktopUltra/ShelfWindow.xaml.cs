@@ -41,6 +41,11 @@ public partial class ShelfWindow : Window
         WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE, 
         exStyle | (int)WINDOW_EX_STYLE.WS_EX_TOOLWINDOW);
         
+        var host = DesktopHost.FindIconHost();
+        if (!host.IsNull)
+        {
+            PInvoke.SetParent(hwnd, host);
+        }
     }
 
 }

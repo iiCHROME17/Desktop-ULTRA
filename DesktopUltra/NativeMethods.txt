@@ -1,3 +1,6 @@
 GetWindowLong
 SetWindowLong
 WINDOW_EX_STYLE
+SetParent
+FindWindowEx
+EnumWindows
