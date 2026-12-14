@@ -4,3 +4,4 @@ WINDOW_EX_STYLE
 SetParent
 FindWindowEx
 EnumWindows
+SetFocus

@@ -13,18 +13,23 @@
         <Border Background="#99000000" CornerRadius="10"
                 Padding="6">
         <DockPanel>
-            <!-- Title bar // Drag handle -->
-            <TextBlock x:Name="TitleBar" 
-                DockPanel.Dock="Top"
-                Text="New Shelf" 
-                FontSize="16" 
-                FontWeight="Bold" 
-                Foreground="White"
-                Padding="4"
-                Background="Transparent"
-                
-                MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"/>
-                <Grid/>
+            <Grid DockPanel.Dock="Top">
+                <!-- Title bar // Drag handle -->
+                <TextBlock x:Name="TitleBar"
+                    Text="New Shelf"
+                    FontSize="16" FontWeight="Bold"
+                    Foreground="White"
+                    Padding="4"
+                    Background="Transparent"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"/>
+                <TextBox x:Name="TitleEditor"
+                    Visibility="Collapsed"
+                    FontSize="16" FontWeight="Bold"
+                    MaxLength="60"
+                    KeyDown="TitleEditor_KeyDown"
+                    LostKeyboardFocus="TitleEditor_LostKeyboardFocus"/>
+            </Grid>
+            <Grid/>
         </DockPanel>
     </Border>
 </Window>
