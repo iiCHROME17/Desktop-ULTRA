@@ -5,3 +5,7 @@ SetParent
 FindWindowEx
 EnumWindows
 SetFocus
+GetWindowRect
+SetWindowPos
+ScreenToClient
+MonitorFromRect

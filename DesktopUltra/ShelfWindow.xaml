@@ -10,8 +10,17 @@
         ShowInTaskbar="False">
 
         <!-- Transparent rounded Panel = Shelf-->
-        <Border Background="#99000000" CornerRadius="10"
-                Padding="6">
+    <Border Background="#99000000" CornerRadius="10"
+                Padding="6" ContextMenuOpening="Shelf_ContextMenuOpening"
+                AllowDrop="True" DragOver="Shelf_DragOver" Drop="Shelf_Drop">
+
+        <Border.ContextMenu>
+            <ContextMenu>
+                <MenuItem Header="Rename" Click="Rename_Click"/>
+                <MenuItem Header="Delete" Click="Delete_Click"/>
+            </ContextMenu>
+        </Border.ContextMenu>
+            
         <DockPanel>
             <Grid DockPanel.Dock="Top">
                 <!-- Title bar // Drag handle -->
@@ -29,7 +38,32 @@
                     KeyDown="TitleEditor_KeyDown"
                     LostKeyboardFocus="TitleEditor_LostKeyboardFocus"/>
             </Grid>
-            <Grid/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl x:Name="ItemList">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Width="72" Margin="4" Background="Transparent"
+                                        ToolTip="{Binding FilePath}"
+                                        MouseLeftButtonDown="Item_MouseLeftButtonDown">
+                                <StackPanel.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Remove from Shelf" Click="RemoveItem_Click"/>
+                                    </ContextMenu>
+                                </StackPanel.ContextMenu>
+                                <Image Source="{Binding Icon}" Width="32" Height="32"/>
+                                <TextBlock Text="{Binding Name}" Foreground="White"
+                                           TextAlignment="Center"
+            TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
         </DockPanel>
     </Border>
 </Window>
